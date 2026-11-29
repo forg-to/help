@@ -418,12 +418,14 @@ Scheduled posts look and behave like regular posts once published - including cr
       {
         title: "How Streaks Work",
         slug: "how-streaks-work",
-        lastUpdated: "March 19, 2026",
+        lastUpdated: "November 29, 2026",
         content: `Build your streak by contributing to [forg.to](https://forg.to) every day. Any of the following count as a contribution:
 
 - Posting an update
 - Writing and publishing an article
-- Commenting on a post
+- Commenting on a post, article or project
+- Upvoting someone else's post
+- Upvoting a project
 - Creating a new project
 
 Each calendar day (UTC) you contribute, your streak grows by 1. Only the first contribution of the day counts — multiple actions on the same day don't stack.
@@ -485,7 +487,7 @@ When someone values your update, they can award it Gold. That Gold is added stra
 
 ### 2. Streak rewards
 
-Posting, commenting, publishing articles, or creating projects every day builds your [streak](/streaks/how-streaks-work). Reaching a streak milestone pays Gold into your wallet automatically:
+Posting, commenting, upvoting, publishing articles, or creating projects every day builds your [streak](/streaks/how-streaks-work). Reaching a streak milestone pays Gold into your wallet automatically:
 
 | Streak | Gold |
 |--------|------|
