@@ -1,12 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Inter, Bricolage_Grotesque } from "next/font/google";
+import { Inter, Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
 import { SearchHeader } from "@/components/search-header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument" });
 
 const BASE_URL = "https://help.forg.to";
 
@@ -73,13 +74,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${bricolage.variable} font-sans text-foreground bg-background antialiased text-[15px]`}>
-        <div className="mx-auto flex min-h-screen w-full max-w-[1440px]">
-          <Sidebar className="hidden lg:block h-screen w-72 shrink-0 overflow-y-auto border-r border-[#e8e6dc] sticky top-0" />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <SearchHeader />
-            <main className="flex-1 overflow-y-auto">{children}</main>
-          </div>
+      <body className={`${inter.variable} ${bricolage.variable} ${instrument.variable} font-sans text-foreground bg-background antialiased text-[15px]`}>
+        <SearchHeader />
+        <div className="mx-auto flex w-full max-w-[1424px] px-6">
+          <Sidebar className="scrollbar-quiet sticky top-28 hidden h-[calc(100vh-7rem)] w-64 shrink-0 overflow-y-auto py-8 lg:block" />
+          <main className="min-w-0 flex-1">{children}</main>
         </div>
       </body>
     </html>

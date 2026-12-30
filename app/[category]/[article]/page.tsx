@@ -2,7 +2,6 @@ import { HELP_CONTENT } from "@/data/content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { TableOfContents } from "@/components/toc";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ReactNode } from "react";
 import { ImageLightbox } from "@/components/image-lightbox";
@@ -76,10 +75,10 @@ export default function ArticlePage({ params }: { params: { category: string; ar
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkUnwrapImages]}
         components={{
-          h1: ({ node, ...props }) => <h1 className="text-3xl font-bold mt-8 mb-4 border-b border-[#e8e6dc] pb-2 text-[#141413] font-bricolage tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
-          h2: ({ node, ...props }) => <h2 className="text-xl font-bold mt-8 mb-4 border-b border-[#e8e6dc] pb-2 text-[#141413] font-bricolage tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
-          h3: ({ node, ...props }) => <h3 className="text-lg font-bold mt-6 mb-3 text-[#141413] font-bricolage tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
-          h4: ({ node, ...props }) => <h4 className="text-base font-bold mt-4 mb-2 text-[#141413] font-bricolage tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
+          h1: ({ node, ...props }) => <h1 className="text-2xl font-semibold mt-12 mb-4 tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
+          h2: ({ node, ...props }) => <h2 className="text-2xl font-semibold mt-12 mb-4 tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
+          h3: ({ node, ...props }) => <h3 className="text-lg font-semibold mt-10 mb-3 tracking-tight" id={generateId(props.children?.toString() || "")} {...props} />,
+          h4: ({ node, ...props }) => <h4 className="text-base font-semibold mt-6 mb-2" id={generateId(props.children?.toString() || "")} {...props} />,
           p: ({ node, ...props }) => {
             const childrenContent = props.children?.toString() || "";
             if (childrenContent.startsWith("Image:") || childrenContent.startsWith("**Image:")) {
@@ -97,33 +96,32 @@ export default function ArticlePage({ params }: { params: { category: string; ar
                 </div>
               );
             }
-            return <p className="mb-4 leading-relaxed text-[#5e5d59]" {...props} />;
+            return <p className="mb-5 leading-7 text-muted" {...props} />;
           },
           a: ({ node, ...props }) => {
             const href = props.href || "";
             if (href.startsWith("http")) {
-              return <a target="_blank" rel="noopener noreferrer" className="text-[#c96442] hover:underline font-medium" {...props} />;
+              return <a target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent" {...props} />;
             }
-            return <Link href={href} className="text-[#c96442] hover:underline font-medium" {...props} />;
+            return <Link href={href} className="font-medium text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent" {...props} />;
           },
           img: ({ node, ...props }) => (
-            <div className="my-8"><ImageLightbox src={props.src || ""} alt={props.alt || ""} /></div>
+            <ImageLightbox src={props.src || ""} alt={props.alt || ""} />
           ),
-          ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-4 text-[#5e5d59] space-y-2" {...props} />,
-          ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-4 text-[#5e5d59] space-y-2" {...props} />,
-          li: ({ node, ...props }) => <li className="leading-relaxed" {...props} />,
+          ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-5 text-muted space-y-2 marker:text-[#b0aea5]" {...props} />,
+          ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-5 text-muted space-y-2 marker:text-[#b0aea5]" {...props} />,
+          li: ({ node, ...props }) => <li className="pl-1 leading-7" {...props} />,
           table: ({ node, ...props }) => (
-            <div className="overflow-x-auto mb-8 w-full">
-              <table className="w-full border-collapse text-[#5e5d59]" {...props} />
+            <div className="mb-8 w-full overflow-x-auto rounded-2xl border border-line">
+              <table className="w-full text-sm text-muted [&_tr:last-child>td]:border-b-0" {...props} />
             </div>
           ),
-          th: ({ node, ...props }) => <th className="border border-[#e8e6dc] px-4 py-3 text-left font-medium bg-[#f0eee6] rounded-t-lg text-[#141413]" {...props} />,
-          td: ({ node, ...props }) => <td className="border border-[#e8e6dc] px-4 py-3" {...props} />,
-          strong: ({ node, ...props }) => <strong className="font-semibold text-[#141413]" {...props} />,
-          code: ({ node, inline, ...props }: any) => 
-            inline ? <code className="bg-[#f0eee6] text-[#141413] px-1.5 py-0.5 rounded text-[13px] font-mono border border-[#e8e6dc]" {...props} /> 
-                   : <pre className="bg-[#141413] text-[#faf9f5] p-5 rounded-xl overflow-x-auto mb-6 text-[13px] font-mono shadow-sm"><code {...props} /></pre>,
-          blockquote: ({ node, ...props }) => <blockquote className="border-l-4 border-[#c96442] pl-4 italic text-[#87867f] my-6" {...props} />
+          th: ({ node, ...props }) => <th className="border-b border-line bg-secondary px-5 py-3 text-left font-medium text-foreground" {...props} />,
+          td: ({ node, ...props }) => <td className="border-b border-line px-5 py-3" {...props} />,
+          strong: ({ node, ...props }) => <strong className="font-semibold text-foreground" {...props} />,
+          code: ({ node, ...props }) => <code className="rounded-md border border-line bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-foreground" {...props} />,
+          pre: ({ node, ...props }) => <pre className="mb-6 overflow-x-auto rounded-2xl border border-line bg-secondary p-5 [&>code]:border-0 [&>code]:p-0" {...props} />,
+          blockquote: ({ node, ...props }) => <blockquote className="my-6 border-l-2 border-line pl-4 text-muted" {...props} />
         }}
       >
         {content}
@@ -214,65 +212,36 @@ export default function ArticlePage({ params }: { params: { category: string; ar
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-    <div className="mx-auto w-full max-w-[1080px] px-6 py-12">
-      <div className="flex flex-col items-center gap-12 xl:grid xl:grid-cols-[minmax(0,720px)_240px] xl:items-start xl:justify-center">
-        <div className="w-full max-w-[720px]">
-        <Breadcrumbs
-          items={[
-            { label: "Help", href: "/" },
-            { label: category.title, href: `/${category.slug}/${category.articles[0].slug}` },
-            { label: article.title, href: `/${category.slug}/${article.slug}` },
-          ]}
-        />
-
-        <h1 className="text-4xl font-bold mb-4 text-[#141413] tracking-tight font-bricolage">{article.title}</h1>
-        {article.subtitle && (
-          <p className="text-xl text-gray-500 mb-6 leading-relaxed">
-            {article.subtitle}
-          </p>
-        )}
-        <p className="text-xs text-gray-400 mb-10">Last updated: {article.lastUpdated || "Oct 1, 2024"}</p>
-
-        <div className="article-content">
-          {renderContent(article.content)}
-        </div>
-
-        <div className="mt-20 pt-10 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {prevArticle ? (
-            <Link 
-              href={`/${prevArticle.categorySlug}/${prevArticle.slug}`}
-              className="flex flex-col items-start p-6 rounded-xl border border-gray-100 hover:border-[#c96442] group transition-all"
-            >
-              <span className="flex items-center gap-1 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                <ChevronLeft size={14} /> Previous
-              </span>
-              <span className="text-sm font-semibold text-[#141413] group-hover:text-[#c96442] transition-colors">
-                {prevArticle.title}
-              </span>
-            </Link>
-          ) : <div />}
-
-          {nextArticle && (
-            <Link 
-              href={`/${nextArticle.categorySlug}/${nextArticle.slug}`}
-              className="flex flex-col items-end text-right p-6 rounded-xl border border-gray-100 hover:border-[#c96442] group transition-all"
-            >
-              <span className="flex items-center gap-1 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                Next <ChevronRight size={14} />
-              </span>
-              <span className="text-sm font-semibold text-[#141413] group-hover:text-[#c96442] transition-colors">
-                {nextArticle.title}
-              </span>
-            </Link>
+      <div className="flex justify-between gap-16 py-10 lg:pl-16">
+        <article className="mx-auto w-full min-w-0 max-w-[720px]">
+          <p className="mb-2 text-sm font-semibold text-accent">{category.title}</p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{article.title}</h1>
+          {article.subtitle && (
+            <p className="mt-3 text-lg leading-7 text-muted">{article.subtitle}</p>
           )}
-        </div>
-      </div>
 
-        <aside className="hidden xl:block h-fit w-full max-w-[240px] sticky top-28">
+          <div className="mt-10 text-base">{renderContent(article.content)}</div>
+
+          <p className="mt-16 text-sm text-[#73726c]">Last updated {article.lastUpdated || "Oct 1, 2024"}</p>
+
+          <nav aria-label="More articles" className="mt-6 flex justify-between gap-6 border-t border-line py-8 text-sm font-medium">
+            {prevArticle ? (
+              <Link href={`/${prevArticle.categorySlug}/${prevArticle.slug}`} className="flex items-center gap-2 hover:text-accent">
+                <ChevronLeft size={16} className="shrink-0" /> {prevArticle.title}
+              </Link>
+            ) : <span />}
+            {nextArticle && (
+              <Link href={`/${nextArticle.categorySlug}/${nextArticle.slug}`} className="flex items-center gap-2 text-right hover:text-accent">
+                {nextArticle.title} <ChevronRight size={16} className="shrink-0" />
+              </Link>
+            )}
+          </nav>
+        </article>
+
+        <aside className="scrollbar-quiet sticky top-28 -mt-10 hidden max-h-[calc(100vh-7rem)] w-56 shrink-0 self-start overflow-y-auto py-10 xl:block">
           <TableOfContents content={article.content} />
         </aside>
       </div>
-    </div>
     </>
   );
 }

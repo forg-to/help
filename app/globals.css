@@ -3,10 +3,47 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-[#f5f4ed] text-[#141413] selection:bg-[#c96442]/20;
+  html {
+    color-scheme: light;
+    /* Clears the sticky header when jumping to a heading */
+    scroll-padding-top: 8.5rem;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-[#141413] font-semibold;
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply selection:bg-accent/20;
+  }
+}
+
+/* Slim scrollbars with no track or arrows. Setting scrollbar-color in Chrome
+   would switch these off, so Firefox gets its own rule below. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dedcd3 content-box;
+  border: 2px solid transparent;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #b0aea5;
+}
+.scrollbar-quiet:not(:hover, :focus-within)::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #dedcd3 transparent;
   }
 }

@@ -22,15 +22,15 @@ export function ImageLightbox({ src, alt }: ImageLightboxProps) {
 
   return (
     <>
-      <div className="my-6">
+      <div className="my-8">
         <img
           src={src}
           alt={alt}
           onClick={() => setOpen(true)}
-          className="w-full rounded-xl border border-gray-200 shadow-sm cursor-zoom-in transition-opacity hover:opacity-90"
+          className="w-full rounded-2xl border border-line cursor-zoom-in transition-opacity hover:opacity-90"
         />
         {alt && (
-          <p className="mt-2 text-xs text-center text-gray-400 italic">{alt}</p>
+          <p className="mt-3 text-center text-sm text-[#73726c]">{alt}</p>
         )}
       </div>
 
@@ -41,6 +41,7 @@ export function ImageLightbox({ src, alt }: ImageLightboxProps) {
         >
           <button
             onClick={() => setOpen(false)}
+            aria-label="Close image"
             className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
           >
             <X size={20} />

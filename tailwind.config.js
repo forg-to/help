@@ -8,13 +8,16 @@ module.exports = {
     extend: {
       colors: {
         background: "#ffffff",
-        foreground: "#0a0a0a",
-        muted: "#6b7280",
-        accent: "#f97316",
-        secondary: "#f9fafb",
+        foreground: "#141413",
+        muted: "#5e5d59",
+        accent: "#b55331",
+        secondary: "#faf9f5",
+        line: "#eeece4",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "sans-serif"],
+        serif: ["var(--font-instrument)", "serif"],
+        // Logo only
         bricolage: ["var(--font-bricolage)", "sans-serif"],
       },
     },
