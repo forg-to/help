@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HELP_CONTENT } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { NavItem } from "@/components/ui/nav-item";
 
 export function Sidebar({ className, onItemClick }: { className?: string; onItemClick?: () => void }) {
   const pathname = usePathname();
@@ -21,17 +21,15 @@ export function Sidebar({ className, onItemClick }: { className?: string; onItem
               const isActive = pathname === href;
               return (
                 <li key={article.slug}>
-                  <Link
+                  <NavItem
                     href={href}
-                    onClick={onItemClick}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "block rounded-xl px-3 py-2 transition-colors",
-                      isActive ? "bg-accent/10 font-medium text-accent" : "text-muted hover:text-foreground"
-                    )}
+                    onNavigate={onItemClick}
+                    active={isActive}
+                    tone={isActive ? "brand" : "default"}
+                    className="text-sm"
                   >
                     {article.title}
-                  </Link>
+                  </NavItem>
                 </li>
               );
             })}

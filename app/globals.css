@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    --brand: #b55331;
     color-scheme: light;
     /* Clears the sticky header when jumping to a heading */
     scroll-padding-top: 8.5rem;

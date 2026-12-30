@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HELP_CONTENT, FAQS } from "@/data/content";
 import * as Icons from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { FaqSection } from "@/components/faq-section";
 
 const faqSchema = {
@@ -69,13 +70,15 @@ export default function HomePage() {
               <Link
                 key={category.slug}
                 href={`/${category.slug}/${category.articles[0].slug}`}
-                className="flex items-center gap-4 rounded-2xl border border-line p-5 transition-colors hover:bg-secondary"
+                className="rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {IconComponent && <IconComponent size={20} strokeWidth={1.75} className="shrink-0 text-accent" />}
-                <span className="font-medium">{category.title}</span>
-                <span className="ml-auto text-sm text-[#73726c]">
-                  {count} {count === 1 ? "article" : "articles"}
-                </span>
+                <Card spotlight className="flex-row items-center rounded-[20px] border border-line p-5">
+                  {IconComponent && <IconComponent size={20} strokeWidth={1.75} className="shrink-0 text-accent" />}
+                  <span className="font-medium">{category.title}</span>
+                  <span className="ml-auto text-sm text-[#73726c]">
+                    {count} {count === 1 ? "article" : "articles"}
+                  </span>
+                </Card>
               </Link>
             );
           })}

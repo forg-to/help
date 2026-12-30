@@ -5,6 +5,10 @@ import { ChevronRight, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Sidebar } from "./sidebar";
+import { Dialog } from "@/components/ui/dialog";
+import { IconTile } from "@/components/ui/icon-tile";
+import { NavItem } from "@/components/ui/nav-item";
+import { SearchField } from "@/components/ui/search-field";
 import { Logo } from "@/components/ui/Logo";
 import { HELP_CONTENT } from "@/data/content";
 import { cn } from "@/lib/utils";
@@ -15,32 +19,31 @@ const ARTICLES = HELP_CONTENT.flatMap((c) =>
 
 const articleHref = (slug: string) => ARTICLES.find((a) => a.href.startsWith(`/${slug}/`))!.href;
 
-const closeOnBackdrop = (e: React.MouseEvent<HTMLDialogElement>) => {
-  if (e.target === e.currentTarget) e.currentTarget.close();
-};
-
 export function SearchHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const searchRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const query = searchQuery.trim().toLowerCase();
+  const inTitle = (a: (typeof ARTICLES)[number]) => a.title.toLowerCase().includes(query);
   const results = query.length > 2
-    ? ARTICLES.filter((a) => a.title.toLowerCase().includes(query) || a.content.toLowerCase().includes(query))
+    ? ARTICLES.filter((a) => inTitle(a) || a.content.toLowerCase().includes(query))
+        .sort((a, b) => Number(inTitle(b)) - Number(inTitle(a)))
     : [];
 
-  const openSearch = () => {
+  const changeSearchOpen = (open: boolean) => {
     menuRef.current?.close();
-    if (!searchRef.current?.open) searchRef.current?.showModal();
+    setSearchQuery("");
+    setSearchOpen(open);
   };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        openSearch();
+        changeSearchOpen(true);
       }
     };
     document.addEventListener("keydown", onKey);
@@ -58,34 +61,68 @@ export function SearchHeader() {
       <div className="mx-auto max-w-[1424px] px-6">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-4 lg:px-3">
           <div className="flex items-center gap-2 lg:flex-1">
-            <button
-              onClick={() => menuRef.current?.showModal()}
-              aria-label="Open menu"
-              className="-ml-2 p-2 text-muted hover:text-foreground lg:hidden"
-            >
-              <Menu size={20} />
-            </button>
+            <IconTile label="Open menu" tone="plain" onClick={() => menuRef.current?.showModal()} className="-ml-2 lg:hidden">
+              <Menu />
+            </IconTile>
             <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Forg Help home">
               <Logo size="lg" />
               <span className="border-l border-[#dedcd3] pl-2.5 font-serif text-2xl italic leading-6">Help</span>
             </Link>
           </div>
 
-          <button
-            onClick={openSearch}
-            aria-label="Search articles"
-            className="ml-auto flex items-center gap-3 rounded-xl p-2 text-sm text-[#73726c] transition-colors hover:border-[#dedcd3] md:ml-0 md:w-full md:max-w-md md:border md:border-line md:px-4 md:py-2.5"
+          <Dialog
+            open={searchOpen}
+            onOpenChange={changeSearchOpen}
+            title="Search"
+            className="max-w-xl"
+            trigger={
+              <button
+                type="button"
+                aria-label="Search articles"
+                className="ml-auto flex h-10 cursor-pointer items-center gap-2 rounded-[14px] px-2 text-sm text-foreground/60 outline-hidden transition-colors [corner-shape:squircle] hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand md:ml-0 md:w-full md:max-w-md md:bg-foreground/[0.05] md:px-3 md:ring-1 md:ring-inset md:ring-foreground/[0.05]"
+              >
+                <Search className="size-4 shrink-0" />
+                <span className="hidden md:inline">Search articles</span>
+                <kbd className="ml-auto hidden rounded-md bg-white px-1.5 py-0.5 font-sans text-[11px] font-semibold ring-1 ring-inset ring-foreground/10 md:inline">
+                  Ctrl K
+                </kbd>
+              </button>
+            }
           >
-            <Search size={16} className="shrink-0" />
-            <span className="hidden md:inline">Search...</span>
-            <kbd className="ml-auto hidden font-sans text-xs font-medium md:inline">Ctrl K</kbd>
-          </button>
+            <SearchField
+              placeholder="Search articles"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onSearch={() => {
+                if (!results[0]) return;
+                router.push(results[0].href);
+                changeSearchOpen(false);
+              }}
+              className="h-11 [&_input]:text-base"
+            />
+            {query.length > 2 && (
+              <div className="-mx-3 max-h-[50vh] overflow-y-auto px-3">
+                {results.map((article) => (
+                  <NavItem
+                    key={article.href}
+                    href={article.href}
+                    onNavigate={() => changeSearchOpen(false)}
+                    trailing={article.category}
+                    className="h-10 text-sm"
+                  >
+                    {article.title}
+                  </NavItem>
+                ))}
+                {results.length === 0 && <p className="p-4 text-center text-sm text-muted">No articles found</p>}
+              </div>
+            )}
+          </Dialog>
 
           <div className="flex items-center justify-end gap-6 text-sm font-medium lg:flex-1">
             <a href="mailto:team@forg.to" className="hidden text-muted hover:text-foreground sm:block">Support</a>
             <a
               href="https://forg.to"
-              className="flex items-center gap-1 whitespace-nowrap rounded-xl bg-accent px-3 py-2 text-white sm:px-3.5 transition-opacity hover:opacity-90"
+              className="flex items-center gap-1 whitespace-nowrap rounded-[14px] bg-accent px-3 py-2 text-white transition-opacity [corner-shape:squircle] hover:opacity-90 sm:px-3.5"
             >
               Open Forg <ChevronRight size={14} className="hidden sm:block" />
             </a>
@@ -109,64 +146,15 @@ export function SearchHeader() {
       </div>
 
       <dialog
-        ref={searchRef}
-        aria-label="Search articles"
-        onClick={closeOnBackdrop}
-        onClose={() => setSearchQuery("")}
-        className="mt-[12vh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-2xl bg-white text-foreground shadow-2xl backdrop:bg-black/40"
-      >
-        <form
-          className="flex items-center gap-3 px-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!results[0]) return;
-            router.push(results[0].href);
-            searchRef.current?.close();
-          }}
-        >
-          <Search size={16} className="shrink-0 text-[#73726c]" />
-          <input
-            autoFocus
-            type="text"
-            aria-label="Search articles"
-            placeholder="Search..."
-            className="w-full bg-transparent py-4 text-base outline-none placeholder:text-[#73726c]"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </form>
-        {query.length > 2 && (
-          <div className="max-h-[50vh] overflow-y-auto border-t border-line p-2">
-            {results.map((article) => (
-              <Link
-                key={article.href}
-                href={article.href}
-                onClick={() => searchRef.current?.close()}
-                className="block rounded-xl px-3 py-2.5 hover:bg-secondary focus-visible:bg-secondary"
-              >
-                <span className="block text-sm font-medium">{article.title}</span>
-                <span className="block text-xs text-[#73726c]">{article.category}</span>
-              </Link>
-            ))}
-            {results.length === 0 && <p className="p-4 text-center text-sm text-muted">No articles found</p>}
-          </div>
-        )}
-      </dialog>
-
-      <dialog
         ref={menuRef}
         aria-label="Menu"
-        onClick={closeOnBackdrop}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
         className="m-0 h-dvh max-h-none w-72 bg-white text-foreground backdrop:bg-black/40 lg:hidden"
       >
         <div className="min-h-full px-3 py-4">
-          <button
-            onClick={() => menuRef.current?.close()}
-            aria-label="Close menu"
-            className="mb-2 ml-auto block p-2 text-muted hover:text-foreground"
-          >
-            <X size={20} />
-          </button>
+          <IconTile label="Close menu" tone="plain" onClick={() => menuRef.current?.close()} className="mb-2 ml-auto grid">
+            <X />
+          </IconTile>
           <Sidebar onItemClick={() => menuRef.current?.close()} />
         </div>
       </dialog>
