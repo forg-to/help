@@ -461,71 +461,79 @@ Your streak counter resets at **midnight UTC**, so make sure you contribute befo
     ]
   },
   {
-    title: "Gold",
-    slug: "gold",
-    icon: "Coins",
+    title: "Sparks",
+    slug: "sparks",
+    icon: "Zap",
     articles: [
       {
-        title: "What is Gold?",
-        slug: "what-is-gold",
-        subtitle: "Gold is forg's in-app currency. Earn it, award it to great posts, or spend it on your portfolio.",
-        lastUpdated: "October 16, 2026",
-        content: `Gold is forg's in-app currency. It sits in your wallet as a balance. You spend it to reward other builders and to unlock things like your portfolio page.
+        title: "What are Sparks?",
+        slug: "what-are-sparks",
+        subtitle: "Sparks are Forg's points. Earn them by building, give them to great posts, or use them for your portfolio and merch.",
+        lastUpdated: "December 30, 2026",
+        content: `Sparks fly when you build. You earn them by showing up and posting work people like. You can give them to other builders, or use them for things like your portfolio page and Forg merch.
 
-## What you can use Gold for
+## What you can use Sparks for
 
-- **Award great posts.** Send Gold to the author of any update you like, from 1 up to 10,000 per award. You can attach a comment to the award, and the post's Gold total goes up to show it was valued. You cannot award your own posts.
-- **Claim your portfolio.** Claiming your \`yourname.forg.to\` portfolio costs a one-time fee of **25 Gold**. See [Claiming your portfolio](/portfolios/claiming-your-portfolio) for how that works.
+- **Back great posts.** Send Sparks to the author of any update you like, from 1 up to 10,000 at a time. You can add a comment, and the post shows how many Sparks it has been given. You cannot give Sparks to your own posts.
+- **Claim your portfolio.** Claiming your \`yourname.forg.to\` portfolio takes **25 Sparks**, once. See [Claiming your portfolio](/portfolios/claiming-your-portfolio) for how that works.
+- **Get merch.** The [Forg merch](https://forg.to/merch) only takes Sparks: 400 for the cap, 2,000 for the tee and 5,000 for the hoodie.
 
-## How to earn Gold
+## How to get Sparks
 
 There are four ways:
 
-### 1. Get awarded by other creators
+### 1. Get them from other builders
 
-When someone values your update, they can award it Gold. That Gold is added straight to your wallet. The practical takeaway: post work and ideas people find useful.
+When someone likes your update, they can give it Sparks, and those are yours right away. So post work and ideas people find useful.
 
-### 2. Streak rewards
+### 2. Keep a streak
 
-Posting, commenting, upvoting, publishing articles, or creating projects every day builds your [streak](/streaks/how-streaks-work). Reaching a streak milestone pays Gold into your wallet automatically:
+Posting, commenting, upvoting, publishing articles, or creating projects every day builds your [streak](/streaks/how-streaks-work). Reaching a streak milestone gives you Sparks automatically:
 
-| Streak | Gold |
+| Streak | Sparks |
 |--------|------|
-| 5 days | 1 |
-| 10 days | 3 |
-| 25 days | 10 |
-| 50 days | 30 |
-| 80 days | 75 |
-| 125 days | 175 |
+| 5 days | 10 |
+| 10 days | 20 |
+| 25 days | 70 |
+| 40 days | 300 |
+| 55 days | 500 |
+| 70 days | 1,100 |
+| 100 days | 1,000 |
+| 125 days | 2,000 |
 | 175 days | 400 |
 
-Each milestone pays out a single time. As your streak keeps growing, the next milestone pays when you reach it.
+If you save them all, a 40-day streak is enough for the cap, 70 days for the tee and 125 days for the hoodie.
+
+You get each milestone once per streak. As your streak keeps growing, the next one comes when you reach it.
 
 ### 3. Refer and Earn
 
-Invite someone to forg with your referral link. Once they complete their profile (reach 60 percent), you earn **10 Gold** and they get 30 days of Pro free.
+Invite someone to Forg with your referral link. Once they complete their profile (reach 60 percent), you earn **10 Sparks** and they get 30 days of Pro free. After your first 40 invites, each one gives you **55 Sparks**.
 
-### 4. Buy it
+If you save them, 40 invites are enough for the cap, 70 for the tee and 125 for the hoodie.
 
-Need Gold right now? You can buy it directly:
+### 4. Buy them
 
-| Gold | Price (USD) |
+You can also buy Sparks with real money:
+
+| Sparks | Price (USD) |
 |------|-------------|
 | 100 | $1.99 |
 | 250 | $4.49 |
 | 500 | $7.99 |
 | 1,000 | $14.99 |
+| 1,750 | $24.99 |
 | 2,500 | $34.99 |
 | 5,000 | $64.99 |
 | 10,000 | $119.99 |
 
-Open your wallet on [forg.to](https://forg.to) and hit **Buy Gold**.
+Click your Sparks at the top of [forg.to](https://forg.to) and hit **Get more Sparks**.
 
 ## A few things to know
 
-- Your balance can never go below zero. If you do not have enough Gold, the award or claim simply does not go through.
-- Gold amounts are always whole numbers.
-- Gold spent on a portfolio claim is burned, which means it goes to no one, and it is not refunded.`
+- You can never go below zero. If you do not have enough Sparks, nothing goes through and none are used.
+- Sparks are always whole numbers.
+- Sparks used to claim a portfolio go to no one, and they are not returned.`
       }
     ]
   },
@@ -537,7 +545,7 @@ Open your wallet on [forg.to](https://forg.to) and hit **Buy Gold**.
       {
         title: "Claiming your portfolio",
         slug: "claiming-your-portfolio",
-        subtitle: "Get a yourname.forg.to page built from your forg profile, for a one-time 25 Gold fee.",
+        subtitle: "Get a yourname.forg.to page built from your forg profile, for 25 Sparks, once.",
         lastUpdated: "October 16, 2026",
         content: `Your forg portfolio is a public page at \`yourname.forg.to\`. It is generated from your profile: your projects, writing, resume, and work from around the web. There is no page builder to learn. You pick a template, optionally write a longer bio that appears only on the portfolio, and the page updates itself as you keep building on forg.
 
@@ -556,7 +564,7 @@ If anything is missing, the claim window tells you exactly what to add.
 1. Open your [portfolio settings](https://forg.to/settings/portfolio) and click **Claim your subdomain**.
 2. **Pick your name.** Subdomains are 4 to 15 characters long and allow lowercase letters, numbers, and single hyphens (a hyphen cannot be first or last). Your own username is always available to you. You cannot take a name that is already claimed, another member's username, or the name of a project or company on forg. Choose carefully, because **your subdomain is permanent and cannot be changed later**.
 3. **Pick a template.** You can switch templates any time from settings.
-4. **Pay the one-time fee of 25 Gold.** The fee is burned, which means it goes to no one, and your page is then yours for life. If you are short on Gold, [earn or buy some first](/gold/what-is-gold). A failed claim never costs you Gold.
+4. **Use 25 Sparks.** You do this once. They go to no one, and your page is then yours for life. If you need more Sparks, [here is how to get them](/sparks/what-are-sparks). If a claim fails, none of your Sparks are used.
 5. **Confirm, and you are live.** Your page usually comes online within seconds.
 
 Claiming also fills in your profile's website link, but only when you have not set one yourself.
@@ -1094,9 +1102,9 @@ Claim a subdomain connected to you, typically your own username or a name you ar
 
 Each account can claim one portfolio. Subdomains are permanent. There is no rename, transfer, or self-serve unpublish. If you have a legitimate reason to change or release your name, for example a legal name change, email [team@forg.to](mailto:team@forg.to) and we will review it case by case.
 
-## 3. Claim fee
+## 3. Sparks for a claim
 
-Claiming costs a one-time fee of **25 Gold**, burned at claim time. The fee is non-refundable. That includes cases where a portfolio is later removed for breaking these terms.
+Claiming takes **25 Sparks**, once, used when you claim. They are non-refundable. That includes cases where a portfolio is later removed for breaking these terms.
 
 ## 4. Content rules
 

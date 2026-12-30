@@ -73,6 +73,12 @@ const nextConfig = {
         destination: "/projects/adding-your-project",
         permanent: true,
       },
+      // Gold was renamed to Sparks
+      {
+        source: "/gold/what-is-gold",
+        destination: "/sparks/what-are-sparks",
+        permanent: true,
+      },
       // Any other old /products/* help URL
       {
         source: "/products/:path*",
