@@ -508,9 +508,9 @@ You get each milestone once per streak. As your streak keeps growing, the next o
 
 ### 3. Refer and Earn
 
-Invite someone to Forg with your referral link. Once they complete their profile (reach 60 percent), you earn **10 Sparks** and they get 30 days of Pro free. After your first 40 invites, each one gives you **55 Sparks**.
+Invite someone to Forg with your referral link. Once they complete their profile (reach 60 percent), you earn **10 Sparks** and they get 30 days of Pro free.
 
-If you save them, 40 invites are enough for the cap, 70 for the tee and 125 for the hoodie.
+If you save them, 40 invites are enough for the cap.
 
 ### 4. Buy them
 
