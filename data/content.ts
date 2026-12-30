@@ -476,7 +476,7 @@ Your streak counter resets at **midnight UTC**, so make sure you contribute befo
 
 - **Back great posts.** Send Sparks to the author of any update you like, from 1 up to 10,000 at a time. You can add a comment, and the post shows how many Sparks it has been given. You cannot give Sparks to your own posts.
 - **Claim your portfolio.** Claiming your \`yourname.forg.to\` portfolio takes **25 Sparks**, once. See [Claiming your portfolio](/portfolios/claiming-your-portfolio) for how that works.
-- **Get merch.** The [Forg merch](https://forg.to/merch) only takes Sparks: 400 for the cap, 700 for the tee and 1,250 for the hoodie.
+- **Get merch.** The [Forg merch](https://forg.to/merch) only takes Sparks: 400 for the cap, 1,750 for the tee and 2,500 for the hoodie.
 
 ## How to get Sparks
 
@@ -496,10 +496,10 @@ Posting, commenting, upvoting, publishing articles, or creating projects every d
 | 10 days | 20 |
 | 25 days | 70 |
 | 40 days | 300 |
-| 55 days | 100 |
-| 70 days | 200 |
-| 100 days | 200 |
-| 125 days | 350 |
+| 55 days | 450 |
+| 70 days | 900 |
+| 100 days | 300 |
+| 125 days | 450 |
 | 175 days | 400 |
 
 If you save them all, a 40-day streak is enough for the cap, 70 days for the tee and 125 days for the hoodie.
@@ -510,7 +510,7 @@ You get each milestone once per streak. As your streak keeps growing, the next o
 
 Invite someone to Forg with your referral link. Once they complete their profile (reach 60 percent), you earn **10 Sparks** and they get 30 days of Pro free.
 
-If you save them, 40 invites are enough for the cap, 70 for the tee and 125 for the hoodie.
+If you save them, 40 invites are enough for the cap, 175 for the tee and 250 for the hoodie.
 
 ### 4. Buy them
 
